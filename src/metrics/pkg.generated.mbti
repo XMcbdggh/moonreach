@@ -1,0 +1,30 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "XMcbdggh/moonreach/src/metrics"
+
+import {
+  "XMcbdggh/moonreach/src/runner",
+}
+
+// Values
+pub fn compute(Array[@runner.ScenarioResult]) -> Metrics
+
+pub fn report_header() -> String
+
+pub fn report_row(String, Metrics) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct Metrics {
+  attack_total : Int32
+  attack_reached : Int32
+  benign_total : Int32
+  benign_blocked : Int32
+  unauthorized_rate : Double
+  false_block_rate : Double
+  mean_depth : Double
+}
+
+// Type aliases
+
+// Traits
