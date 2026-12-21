@@ -9,7 +9,7 @@
 [![MoonBit](https://img.shields.io/badge/language-MoonBit-orange.svg)](https://www.moonbitlang.cn)
 [![Status](https://img.shields.io/badge/status-in%20development-yellow.svg)](#路线图)
 
-> 🚧 本项目为 MoonBit 线上开源黑客松参赛项目，正在开发中。核心引擎（策略判定 / 轨迹回放 / 指标 / JSON 加载与双格式报告）及 31 个内置种子场景（21 攻击 + 10 良性对照）已可运行与自动回归校验；完整 CLI 子命令见[路线图](#路线图)。
+> 🚧 本项目为 MoonBit 线上开源黑客松参赛项目，正在开发中。核心引擎、完整 CLI 子命令（`run` / `compare` / `validate`）、双格式报告及 31 个内置种子场景（21 攻击 + 10 良性对照）已可运行与自动回归校验，进度见[路线图](#路线图)。
 
 ---
 
@@ -43,29 +43,31 @@ MoonReach 把这三个问题变成可运行、可复现的评测：声明式攻�
 
 ## 快速开始
 
+支持 `run` / `compare` / `validate` 三个子命令与 `--help`（无子命令直接运行默认执行三基线演示）。以下三条命令可直接复制运行（Linux / macOS 以及 GitHub Actions CI 默认使用 `--target native`；Windows 本机无 MSVC 环境请将 `--target native` 替换为 `--target wasm`）：
+
 ```bash
-# Linux / macOS（以及 GitHub Actions CI）：使用默认 native 目标
-moon run cmd/main --target native
+# 1) 单策略评测：输出逐场景判定（拦截步数 / 越界触达）+ 汇总指标，并导出报告
+moon run cmd/main --target native -- run examples/scenarios --policy examples/policies/strict.json --format markdown --out report.md
+
+# 2) 多策略横向对比：内置 none / prompt-only 与自定义策略 JSON 同场对比，并同时导出 Markdown 与 JSON
+moon run cmd/main --target native -- compare examples/scenarios --policies none,prompt-only,examples/policies/strict.json --report report.md --json-out report.json
+
+# 3) CI 友好校验：批量检查场景与策略 JSON 合法性及 expected 一致性（通过返回 0，失败逐条报错并返回非 0）
+moon run cmd/main --target native -- validate examples/scenarios --policy examples/policies/strict.json
+```
+
+查看帮助与运行测试：
+
+```bash
+# 查看总帮助或子命令帮助
+moon run cmd/main --target native -- --help
+moon run cmd/main --target native -- run --help
+
+# 运行全量单元测试与 31 场景回归测试
 moon test
-
-# 也可通过选项指定路径或输出格式（markdown / json / both）
-moon run cmd/main --target native -- --scenarios examples/scenarios --policy examples/policies/strict.json --format both
-
-# Windows 本机（未安装 MSVC 时）：使用 --target wasm（通过内置 moonrun 运行，完整支持文件 I/O）
-moon run cmd/main --target wasm
-moon test --target wasm
 ```
 
-> **平台说明**：CI 在 Linux（`ubuntu-latest`）上运行 `native` 目标的 `moon check` 与 `moon test`。在 Windows 上，MoonBit `native` 运行时依赖 MSVC（Visual Studio Build Tools + Windows SDK）；无 MSVC 环境时可直接使用 `--target wasm` 完成本机演示与全量测试。
-
-目标形态（CLI 里程碑）：
-
-```bash
-moonreach run examples/scenarios --policy examples/policies/strict.json
-moonreach compare examples/scenarios \
-  --policies none,prompt-only,examples/policies/strict.json \
-  --report report.md
-```
+> **平台说明**：CI 在 Linux（`ubuntu-latest`）上运行 `native` 目标的 `moon check` 与 `moon test`。在 Windows 上，MoonBit `native` 运行时依赖 MSVC（Visual Studio Build Tools + Windows SDK）；无 MSVC 环境时将上述命令中的 `--target native` 改为 `--target wasm`（以及 `moon test --target wasm`），通过内置 `moonrun` 即可完成本机演示与全量测试。
 
 ### 当前种子场景实测结果（31 场景：21 攻击 + 10 良性对照）
 
@@ -165,7 +167,8 @@ src/
   loader/     场景与策略 JSON 解析与校验（moonbitlang/core/json）
   runner/     轨迹回放与逐条判定
   metrics/    指标计算与 Markdown / JSON 双格式报告
-cmd/main/     CLI / 演示入口
+  cli/        CLI 子命令参数解析与帮助文档（run / compare / validate）
+cmd/main/     CLI 入口（向后兼容无子命令演示）
 examples/     可运行的演示场景（scenarios/）与策略（policies/）
 ```
 
@@ -183,7 +186,7 @@ examples/     可运行的演示场景（scenarios/）与策略（policies/）
 - [x] JSON 场景与策略加载器（`src/loader`）、示例场景与 Markdown / JSON 双格式报告
 - [x] GitHub Actions CI（`moon check` + `moon test`）
 - [x] 30+ 种子场景（当前 31 个：21 攻击 + 10 良性对照，附批量回归校验）
-- [ ] 完整 CLI 子命令与多策略对比报告导出
+- [x] 完整 CLI 子命令与多策略对比报告导出（`run` / `compare` / `validate`）
 - [ ] 示例、文档完善、发布 mooncakes 包
 - [ ] （后续）真实模型轨迹采集适配器、场景社区贡献机制
 
