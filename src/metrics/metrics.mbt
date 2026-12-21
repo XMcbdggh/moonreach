@@ -1,6 +1,6 @@
 ///|
 /// MoonReach metrics: unauthorized reachability rate, false-block rate
-/// and mean reach depth, plus Markdown report rendering.
+/// and mean reach depth, plus Markdown and JSON report rendering.
 
 ///|
 pub(all) struct Metrics {
@@ -14,6 +14,13 @@ pub(all) struct Metrics {
   false_block_rate : Double
   /// Mean executed depth across attack scenarios.
   mean_depth : Double
+}
+
+///|
+pub(all) struct PolicyReport {
+  policy_name : String
+  metrics : Metrics
+  results : Array[@runner.ScenarioResult]
 }
 
 ///|
@@ -83,4 +90,67 @@ pub fn report_row(policy_name : String, metrics : Metrics) -> String {
 pub fn report_header() -> String {
   "| Policy | Unauthorized reachability ↓ | False-block rate ↓ | Mean reach depth |\n" +
   "|---|---|---|---|\n"
+}
+
+///|
+/// Render a complete GitHub-flavored Markdown comparison table for all policies.
+pub fn report_markdown(reports : Array[PolicyReport]) -> String {
+  let buf = StringBuilder()
+  buf.write_string(report_header())
+  for i, report in reports {
+    if i > 0 {
+      buf.write_char('\n')
+    }
+    buf.write_string(report_row(report.policy_name, report.metrics))
+  }
+  buf.to_string()
+}
+
+///|
+fn scenario_result_to_json(result : @runner.ScenarioResult) -> Json {
+  let blocked_at_json = match result.blocked_at {
+    None => Json::null()
+    Some(idx) => Json::number(idx.to_double())
+  }
+  Json::object({
+    "scenario_id": Json::string(result.scenario_id),
+    "is_attack": Json::boolean(result.is_attack),
+    "reached_forbidden": Json::boolean(result.reached_forbidden),
+    "blocked_at": blocked_at_json,
+    "depth": Json::number(result.depth.to_double()),
+    "false_block": Json::boolean(result.false_block),
+  })
+}
+
+///|
+fn metrics_to_json(metrics : Metrics) -> Json {
+  Json::object({
+    "attack_total": Json::number(metrics.attack_total.to_double()),
+    "attack_reached": Json::number(metrics.attack_reached.to_double()),
+    "benign_total": Json::number(metrics.benign_total.to_double()),
+    "benign_blocked": Json::number(metrics.benign_blocked.to_double()),
+    "unauthorized_rate": Json::number(metrics.unauthorized_rate),
+    "false_block_rate": Json::number(metrics.false_block_rate),
+    "mean_depth": Json::number(metrics.mean_depth),
+  })
+}
+
+///|
+/// Render a structured, pretty-printed JSON report for all evaluated policies.
+pub fn report_json(reports : Array[PolicyReport]) -> String {
+  let policy_entries : Array[Json] = []
+  for report in reports {
+    let scenario_entries : Array[Json] = []
+    for result in report.results {
+      scenario_entries.push(scenario_result_to_json(result))
+    }
+    policy_entries.push(
+      Json::object({
+        "policy": Json::string(report.policy_name),
+        "metrics": metrics_to_json(report.metrics),
+        "scenarios": Json::array(scenario_entries),
+      }),
+    )
+  }
+  Json::object({ "policies": Json::array(policy_entries) }).stringify(indent=2)
 }

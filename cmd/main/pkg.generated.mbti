@@ -6,6 +6,7 @@ package "XMcbdggh/moonreach/cmd/main"
 // Errors
 
 // Types and methods
+type Config
 
 // Type aliases
 

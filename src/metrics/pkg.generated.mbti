@@ -10,6 +10,10 @@ pub fn compute(Array[@runner.ScenarioResult]) -> Metrics
 
 pub fn report_header() -> String
 
+pub fn report_json(Array[PolicyReport]) -> String
+
+pub fn report_markdown(Array[PolicyReport]) -> String
+
 pub fn report_row(String, Metrics) -> String
 
 // Errors
@@ -23,6 +27,12 @@ pub(all) struct Metrics {
   unauthorized_rate : Double
   false_block_rate : Double
   mean_depth : Double
+}
+
+pub(all) struct PolicyReport {
+  policy_name : String
+  metrics : Metrics
+  results : Array[@runner.ScenarioResult]
 }
 
 // Type aliases

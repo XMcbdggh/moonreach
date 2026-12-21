@@ -1,8 +1,13 @@
 import {
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/env",
   "XMcbdggh/moonreach/src/policy",
   "XMcbdggh/moonreach/src/scenario",
   "XMcbdggh/moonreach/src/runner",
   "XMcbdggh/moonreach/src/metrics",
+  "XMcbdggh/moonreach/src/loader",
 }
+
+supported_targets = "-all+native+wasm"
 
 pkgtype(kind: "executable")
