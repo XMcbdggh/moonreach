@@ -1,0 +1,8 @@
+import {
+  "XMcbdggh/moonreach/src/policy",
+  "XMcbdggh/moonreach/src/scenario",
+  "XMcbdggh/moonreach/src/runner",
+  "XMcbdggh/moonreach/src/metrics",
+}
+
+pkgtype(kind: "executable")
