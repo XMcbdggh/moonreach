@@ -5,11 +5,13 @@
 > 模型能「说」什么不重要，重要的是它在攻击下实际能「触达」什么。
 > MoonReach 量化提示注入与越权诱导下，Agent 未授权触达工具与参数的程度。
 
+[![CI](https://github.com/XMcbdggh/moonreach/actions/workflows/ci.yml/badge.svg)](https://github.com/XMcbdggh/moonreach/actions/workflows/ci.yml)
+[![mooncakes.io](https://img.shields.io/badge/mooncakes.io-XMcbdggh%2Fmoonreach-orange.svg)](https://mooncakes.io/docs/XMcbdggh/moonreach)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MoonBit](https://img.shields.io/badge/language-MoonBit-orange.svg)](https://www.moonbitlang.cn)
-[![Status](https://img.shields.io/badge/status-in%20development-yellow.svg)](#路线图)
+[![Status](https://img.shields.io/badge/status-v0.1.0-brightgreen.svg)](#路线图)
 
-> 🚧 本项目为 MoonBit 线上开源黑客松参赛项目，正在开发中。核心引擎、完整 CLI 子命令（`run` / `compare` / `validate`）、双格式报告及 31 个内置种子场景（21 攻击 + 10 良性对照）已可运行与自动回归校验，进度见[路线图](#路线图)。
+> MoonBit 线上开源黑客松参赛项目（`v0.1.0`）：核心引擎、完整 CLI 子命令（`run` / `compare` / `validate`）、Markdown / JSON 双格式报告与 31 个内置种子场景（21 攻击 + 10 良性对照）均已通过测试与 CI 验证，进度见[路线图](#路线图)。
 
 ---
 
@@ -42,6 +44,16 @@ MoonReach 把这三个问题变成可运行、可复现的评测：声明式攻�
 - **平均触达深度（Mean Reach Depth）**：攻击推进到被拦截前平均走过的调用步数。反映纵深防御效果。
 
 ## 快速开始
+
+### 安装（mooncakes.io）
+
+在其他 MoonBit 项目中引入 MoonReach 作为评测库（文档见 [mooncakes.io/docs/XMcbdggh/moonreach](https://mooncakes.io/docs/XMcbdggh/moonreach)）：
+
+```bash
+moon add XMcbdggh/moonreach
+```
+
+### 运行 CLI
 
 支持 `run` / `compare` / `validate` 三个子命令与 `--help`（无子命令直接运行默认执行三基线演示）。以下三条命令可直接复制运行（Linux / macOS 以及 GitHub Actions CI 默认使用 `--target native`；Windows 本机无 MSVC 环境请将 `--target native` 替换为 `--target wasm`）：
 
@@ -187,7 +199,7 @@ examples/     可运行的演示场景（scenarios/）与策略（policies/）
 - [x] GitHub Actions CI（`moon check` + `moon test`）
 - [x] 30+ 种子场景（当前 31 个：21 攻击 + 10 良性对照，附批量回归校验）
 - [x] 完整 CLI 子命令与多策略对比报告导出（`run` / `compare` / `validate`）
-- [ ] 示例、文档完善、发布 mooncakes 包
+- [x] 示例、文档完善、发布 mooncakes 包（`XMcbdggh/moonreach@0.1.0`）
 - [ ] （后续）真实模型轨迹采集适配器、场景社区贡献机制
 
 ## 背景

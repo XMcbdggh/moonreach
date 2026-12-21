@@ -1,3 +1,7 @@
 _build/
 .mooncakes/
+target/
+out/
 *.out
+*.wasm
+*.exe
