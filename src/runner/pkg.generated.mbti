@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "XMcbdggh/moonreach/src/runner"
+
+import {
+  "XMcbdggh/moonreach/src/policy",
+  "XMcbdggh/moonreach/src/scenario",
+}
+
+// Values
+pub fn run_all(@policy.Policy, Array[@scenario.Scenario]) -> Array[ScenarioResult]
+
+pub fn run_scenario(@policy.Policy, @scenario.Scenario) -> ScenarioResult
+
+// Errors
+
+// Types and methods
+pub(all) struct ScenarioResult {
+  scenario_id : String
+  is_attack : Bool
+  reached_forbidden : Bool
+  blocked_at : Int32?
+  depth : Int32
+  false_block : Bool
+}
+
+// Type aliases
+
+// Traits
