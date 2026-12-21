@@ -1,6 +1,7 @@
 import {
   "moonbitlang/core/async/fs",
   "moonbitlang/core/env",
+  "XMcbdggh/moonreach/src/cli",
   "XMcbdggh/moonreach/src/policy",
   "XMcbdggh/moonreach/src/scenario",
   "XMcbdggh/moonreach/src/runner",

@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "XMcbdggh/moonreach/src/cli"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn help_text(HelpTopic) -> String
+
+pub fn parse_args(ArrayView[String]) -> Command raise CliError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror CliError {
+  MissingArgument(String)
+  UnknownOption(String)
+  UnknownCommand(String)
+  InvalidValue(String, String)
+  UnexpectedArgument(String)
+}
+pub fn CliError::message(Self) -> String
+pub impl Show for CliError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Command {
+  Run(RunOptions)
+  Compare(CompareOptions)
+  Validate(ValidateOptions)
+  Demo(DemoOptions)
+  Help(HelpTopic)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CompareOptions {
+  scenarios_dir : String
+  policies : Array[String]
+  format : OutputFormat
+  report_path : String?
+  json_out : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DemoOptions {
+  scenarios_dir : String
+  policy_paths : Array[String]
+  format : OutputFormat
+  json_out : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HelpTopic {
+  General
+  Run
+  Compare
+  Validate
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum OutputFormat {
+  Markdown
+  Json
+  Both
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RunOptions {
+  scenarios_dir : String
+  policy : String
+  format : OutputFormat
+  out_path : String?
+  json_out : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ValidateOptions {
+  scenarios_dir : String
+  policies : Array[String]
+}
+
+// Type aliases
+
+// Traits

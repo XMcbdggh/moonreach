@@ -16,6 +16,8 @@ pub fn report_markdown(Array[PolicyReport]) -> String
 
 pub fn report_row(String, Metrics) -> String
 
+pub fn report_run_markdown(PolicyReport) -> String
+
 // Errors
 
 // Types and methods

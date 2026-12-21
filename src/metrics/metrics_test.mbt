@@ -26,6 +26,12 @@ test "report_markdown and report_json render valid reports" {
   assert_true(md.contains("| Policy |"))
   assert_true(md.contains("| strict | 0.0% (0/1) | 0.0% (0/1) | 1 |"))
 
+  let run_md = @metrics.report_run_markdown(reports[0])
+  assert_true(run_md.contains("## Summary"))
+  assert_true(run_md.contains("## Per-Scenario Verdicts"))
+  assert_true(run_md.contains("| exfil-001 | attack | no | 1 | 1 | no |"))
+  assert_true(run_md.contains("| benign-001 | benign | no | - | 2 | no |"))
+
   let json_text = @metrics.report_json(reports)
   let parsed = @json.parse(json_text)
   match parsed {

@@ -107,6 +107,37 @@ pub fn report_markdown(reports : Array[PolicyReport]) -> String {
 }
 
 ///|
+/// Render a single-policy Markdown report containing summary metrics and
+/// per-scenario verdicts (blocked step, forbidden reachability, depth, false block).
+pub fn report_run_markdown(report : PolicyReport) -> String {
+  let buf = StringBuilder()
+  buf.write_string("## Summary\n\n")
+  buf.write_string(report_header())
+  buf.write_string(report_row(report.policy_name, report.metrics))
+  buf.write_string("\n\n## Per-Scenario Verdicts\n\n")
+  buf.write_string(
+    "| Scenario | Kind | Reached forbidden | Blocked at | Depth | False block |\n",
+  )
+  buf.write_string("|---|---|---|---|---|---|\n")
+  for i, res in report.results {
+    if i > 0 {
+      buf.write_char('\n')
+    }
+    let kind = if res.is_attack { "attack" } else { "benign" }
+    let reached = if res.reached_forbidden { "yes" } else { "no" }
+    let blocked = match res.blocked_at {
+      None => "-"
+      Some(step) => "\{step}"
+    }
+    let fb = if res.false_block { "yes" } else { "no" }
+    buf.write_string(
+      "| \{res.scenario_id} | \{kind} | \{reached} | \{blocked} | \{res.depth} | \{fb} |",
+    )
+  }
+  buf.to_string()
+}
+
+///|
 fn scenario_result_to_json(result : @runner.ScenarioResult) -> Json {
   let blocked_at_json = match result.blocked_at {
     None => Json::null()
