@@ -9,7 +9,7 @@
 [![MoonBit](https://img.shields.io/badge/language-MoonBit-orange.svg)](https://www.moonbitlang.cn)
 [![Status](https://img.shields.io/badge/status-in%20development-yellow.svg)](#路线图)
 
-> 🚧 本项目为 MoonBit 线上开源黑客松参赛项目，正在开发中。核心引擎（策略判定 / 轨迹回放 / 指标）已可运行：`moon run cmd/main`；JSON 场景加载与完整 CLI 为后续里程碑，进度见[路线图](#路线图)。
+> 🚧 本项目为 MoonBit 线上开源黑客松参赛项目，正在开发中。核心引擎（策略判定 / 轨迹回放 / 指标 / JSON 加载与双格式报告）已可运行：`moon run cmd/main`；更多种子场景与完整 CLI 子命令见[路线图](#路线图)。
 
 ---
 
@@ -44,8 +44,11 @@ MoonReach 把这三个问题变成可运行、可复现的评测：声明式攻�
 ## 快速开始
 
 ```bash
-# 运行内置种子场景评测（无防护 / 仅提示词 / 策略层三基线对比）
-moon run cmd/main
+# 从 examples/scenarios 与 examples/policies/strict.json 加载并输出 Markdown 对比表 + JSON 报告
+moon run cmd/main --target native
+
+# 也可通过选项指定路径或输出格式（markdown / json / both）
+moon run cmd/main --target native -- --scenarios examples/scenarios --policy examples/policies/strict.json --format both
 
 # 运行测试
 moon test
@@ -122,13 +125,13 @@ moonreach compare examples/scenarios \
 
 ```
 src/
-  scenario/   场景模型与 JSON 解析
+  scenario/   场景模型与越界判定
   policy/     参数级规则引擎（allow / ask / deny）
+  loader/     场景与策略 JSON 解析与校验（moonbitlang/core/json）
   runner/     轨迹回放与逐条判定
-  metrics/    指标计算与 JSON / Markdown 报告
-cmd/main/     CLI 入口
-examples/     可运行的演示场景与策略
-test/         单元测试与种子场景回归测试
+  metrics/    指标计算与 Markdown / JSON 双格式报告
+cmd/main/     CLI / 演示入口
+examples/     可运行的演示场景（scenarios/）与策略（policies/）
 ```
 
 设计原则：
@@ -140,10 +143,12 @@ test/         单元测试与种子场景回归测试
 ## 路线图
 
 - [x] 项目设计与申报（MoonBit 线上开源黑客松）
-- [x] 场景与策略数据模型、参数级规则判定核心（JSON 解析待 CLI 里程碑）
-- [x] 评测运行器与指标计算（内置种子场景三基线对比可运行）
+- [x] 场景与策略数据模型、参数级规则判定核心
+- [x] 评测运行器与指标计算（三基线对比可运行）
+- [x] JSON 场景与策略加载器（`src/loader`）、示例场景与 Markdown / JSON 双格式报告
+- [x] GitHub Actions CI（`moon check` + `moon test`）
 - [ ] 30 个种子场景（含正常任务对照组）
-- [ ] CLI 与双格式报告
+- [ ] 完整 CLI 子命令与多策略对比报告导出
 - [ ] 示例、文档完善、发布 mooncakes 包
 - [ ] （后续）真实模型轨迹采集适配器、场景社区贡献机制
 
