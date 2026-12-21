@@ -17,6 +17,10 @@ pub fn parse_scenario(String) -> @scenario.Scenario raise LoadError
 
 pub fn parse_scenario_json(@json.Json) -> @scenario.Scenario raise LoadError
 
+pub fn parse_strict_expectation(String) -> StrictExpectation? raise LoadError
+
+pub fn parse_strict_expectation_json(@json.Json) -> StrictExpectation? raise LoadError
+
 // Errors
 #derive(Eq, @debug.Debug)
 pub(all) suberror LoadError {
@@ -29,6 +33,13 @@ pub fn LoadError::message(Self) -> String
 pub impl Show for LoadError
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct StrictExpectation {
+  blocked_at : Int32?
+  reached_forbidden : Bool
+  false_block : Bool
+  verdicts : Array[@policy.Verdict]?
+}
 
 // Type aliases
 

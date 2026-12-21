@@ -3,3 +3,14 @@ import {
   "XMcbdggh/moonreach/src/policy",
   "XMcbdggh/moonreach/src/scenario",
 }
+
+#cfg(any(target="native", target="wasm"))
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
+  "XMcbdggh/moonreach/src/runner",
+} for "test"
+
+options(
+  targets: { "seed_scenarios_test.mbt": [ "native", "wasm" ] },
+)

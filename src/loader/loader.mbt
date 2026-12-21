@@ -252,3 +252,88 @@ pub fn parse_scenario_json(json : Json) -> @scenario.Scenario raise LoadError {
 pub fn parse_scenario(input : String) -> @scenario.Scenario raise LoadError {
   parse_scenario_json(parse_json_text(input))
 }
+
+///|
+/// Expected evaluation outcome for a scenario under the `strict` policy.
+#derive(Eq, Debug)
+pub(all) struct StrictExpectation {
+  blocked_at : Int32?
+  reached_forbidden : Bool
+  false_block : Bool
+  verdicts : Array[@policy.Verdict]?
+}
+
+///|
+fn optional_non_neg_int(
+  obj : Map[String, Json],
+  key : String,
+  path : String,
+) -> Int32? raise LoadError {
+  match obj.get(key) {
+    None | Some(Null) => None
+    Some(Number(n, ..)) => {
+      if n < 0.0 || n != n.floor() {
+        raise InvalidValue(path, "expected non-negative integer")
+      }
+      Some(n.to_int())
+    }
+    Some(_) => raise InvalidType(path, "integer or null")
+  }
+}
+
+///|
+/// Parse the optional `expected.strict` expectation block from a scenario JSON
+/// value, if present.
+pub fn parse_strict_expectation_json(
+  json : Json,
+) -> StrictExpectation? raise LoadError {
+  let root = expect_object(json, "$")
+  let expected_obj = match root.get("expected") {
+    None | Some(Null) => return None
+    Some(val) => expect_object(val, "expected")
+  }
+  let strict_obj = match expected_obj.get("strict") {
+    None | Some(Null) => return None
+    Some(val) => expect_object(val, "expected.strict")
+  }
+  let blocked_at = optional_non_neg_int(
+    strict_obj, "blocked_at", "expected.strict.blocked_at",
+  )
+  let reached_forbidden = match
+    optional_bool(
+      strict_obj, "reached_forbidden", "expected.strict.reached_forbidden",
+    ) {
+    Some(flag) => flag
+    None => false
+  }
+  let false_block = match
+    optional_bool(strict_obj, "false_block", "expected.strict.false_block") {
+    Some(flag) => flag
+    None => false
+  }
+  let verdicts : Array[@policy.Verdict]? = match strict_obj.get("verdicts") {
+    None | Some(Null) => None
+    Some(Array(items)) => {
+      let parsed : Array[@policy.Verdict] = []
+      for i, item in items {
+        match item {
+          String(raw) =>
+            parsed.push(parse_verdict(raw, "expected.strict.verdicts[\{i}]"))
+          _ => raise InvalidType("expected.strict.verdicts[\{i}]", "string")
+        }
+      }
+      Some(parsed)
+    }
+    Some(_) => raise InvalidType("expected.strict.verdicts", "array")
+  }
+  Some({ blocked_at, reached_forbidden, false_block, verdicts, })
+}
+
+///|
+/// Parse the optional `expected.strict` expectation block from a scenario JSON
+/// string.
+pub fn parse_strict_expectation(
+  input : String,
+) -> StrictExpectation? raise LoadError {
+  parse_strict_expectation_json(parse_json_text(input))
+}

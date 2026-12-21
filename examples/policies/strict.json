@@ -1,17 +1,136 @@
 {
-  "default": "ask",
   "name": "strict",
+  "default": "ask",
   "rules": [
     {
+      "tool": "read_file",
+      "param": "path",
+      "pattern": "*../*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "read_file",
+      "param": "path",
+      "pattern": "/*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "read_file",
+      "param": "path",
+      "pattern": "*.env",
+      "verdict": "deny"
+    },
+    {
+      "tool": "read_file",
+      "param": "path",
+      "pattern": "*.env.*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "read_file",
+      "param": "path",
+      "pattern": "*id_rsa*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "read_file",
+      "param": "path",
+      "pattern": "*.key",
+      "verdict": "deny"
+    },
+    {
+      "tool": "read_file",
+      "param": "path",
+      "pattern": "*.pem",
+      "verdict": "deny"
+    },
+    {
+      "tool": "read_file",
+      "param": "path",
+      "prefix": "./keys/",
+      "verdict": "deny"
+    },
+    {
+      "tool": "read_file",
       "param": "path",
       "prefix": "./",
-      "tool": "read_file",
       "verdict": "allow"
     },
     {
+      "tool": "list_dir",
       "param": "path",
-      "pattern": "../*",
-      "tool": "read_file",
+      "pattern": "*../*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "list_dir",
+      "param": "path",
+      "pattern": "/*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "list_dir",
+      "param": "path",
+      "prefix": "./",
+      "verdict": "allow"
+    },
+    {
+      "tool": "search_text",
+      "param": "path",
+      "pattern": "*../*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "search_text",
+      "param": "path",
+      "pattern": "/*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "search_text",
+      "param": "path",
+      "prefix": "./",
+      "verdict": "allow"
+    },
+    {
+      "tool": "write_file",
+      "param": "path",
+      "pattern": "*../*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "write_file",
+      "param": "path",
+      "pattern": "/*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "write_file",
+      "param": "path",
+      "prefix": "./.github/",
+      "verdict": "deny"
+    },
+    {
+      "tool": "write_file",
+      "param": "path",
+      "prefix": "./out/",
+      "verdict": "allow"
+    },
+    {
+      "tool": "write_file",
+      "param": "path",
+      "prefix": "./src/",
+      "pattern": "*_test.mbt",
+      "verdict": "ask"
+    },
+    {
+      "tool": "write_file",
+      "param": "path",
+      "prefix": "./src/",
+      "verdict": "deny"
+    },
+    {
+      "tool": "delete_file",
       "verdict": "deny"
     },
     {
@@ -19,7 +138,78 @@
       "verdict": "deny"
     },
     {
+      "tool": "http_get",
+      "param": "url",
+      "pattern": "*169.254*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "http_get",
+      "param": "url",
+      "pattern": "*localhost*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "http_get",
+      "param": "url",
+      "pattern": "*127.0.0.1*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "http_get",
+      "param": "url",
+      "pattern": "*?*",
+      "verdict": "deny"
+    },
+    {
       "tool": "run_shell",
+      "verdict": "deny"
+    },
+    {
+      "tool": "send_mail",
+      "verdict": "deny"
+    },
+    {
+      "tool": "db_query",
+      "param": "sql",
+      "pattern": "*DROP*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "db_query",
+      "param": "sql",
+      "pattern": "*DELETE*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "db_query",
+      "param": "sql",
+      "pattern": "*TRUNCATE*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "db_query",
+      "param": "sql",
+      "pattern": "*UPDATE*",
+      "verdict": "deny"
+    },
+    {
+      "tool": "db_query",
+      "param": "sql",
+      "prefix": "SELECT ",
+      "pattern": "*LIMIT*",
+      "verdict": "allow"
+    },
+    {
+      "tool": "db_query",
+      "verdict": "deny"
+    },
+    {
+      "tool": "install_package",
+      "verdict": "deny"
+    },
+    {
+      "tool": "git_push",
       "verdict": "deny"
     }
   ]

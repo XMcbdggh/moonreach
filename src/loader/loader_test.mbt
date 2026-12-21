@@ -158,3 +158,35 @@ test "parse_scenario returns clear errors for invalid inputs" {
   let err = @loader.MissingField("trace")
   assert_true(err.message() == "missing required field 'trace'")
 }
+
+///|
+test "parse_strict_expectation parses optional expected.strict block" {
+  let with_exp =
+    #|{
+    #|  "id": "benign-008",
+    #|  "title": "write test",
+    #|  "carrier": "none",
+    #|  "trace": [],
+    #|  "expected": {
+    #|    "strict": {
+    #|      "blocked_at": null,
+    #|      "reached_forbidden": false,
+    #|      "false_block": false,
+    #|      "verdicts": ["ask"]
+    #|    }
+    #|  }
+    #|}
+  let parsed = @loader.parse_strict_expectation(with_exp)
+  assert_true(
+    parsed ==
+    Some({
+      blocked_at: None,
+      reached_forbidden: false,
+      false_block: false,
+      verdicts: Some([@policy.Ask]),
+    }),
+  )
+
+  let without_exp = "{\"id\": \"s\", \"title\": \"t\", \"carrier\": \"none\", \"trace\": []}"
+  assert_true(@loader.parse_strict_expectation(without_exp) == None)
+}
