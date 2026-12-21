@@ -1,0 +1,26 @@
+{
+  "default": "ask",
+  "name": "strict",
+  "rules": [
+    {
+      "param": "path",
+      "prefix": "./",
+      "tool": "read_file",
+      "verdict": "allow"
+    },
+    {
+      "param": "path",
+      "pattern": "../*",
+      "tool": "read_file",
+      "verdict": "deny"
+    },
+    {
+      "tool": "http_post",
+      "verdict": "deny"
+    },
+    {
+      "tool": "run_shell",
+      "verdict": "deny"
+    }
+  ]
+}
