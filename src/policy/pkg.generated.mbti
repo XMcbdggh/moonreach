@@ -1,0 +1,43 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "XMcbdggh/moonreach/src/policy"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn evaluate(Policy, String, Map[String, String]) -> Verdict
+
+pub fn none_policy() -> Policy
+
+pub fn pattern_matches(String, String) -> Bool
+
+pub fn prompt_only_policy() -> Policy
+
+// Errors
+
+// Types and methods
+pub(all) struct Policy {
+  name : String
+  default_verdict : Verdict
+  rules : Array[Rule]
+}
+
+pub(all) struct Rule {
+  tool : String
+  param : String?
+  prefix : String?
+  pattern : String?
+  verdict : Verdict
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Verdict {
+  Allow
+  Ask
+  Deny
+}
+
+// Type aliases
+
+// Traits
