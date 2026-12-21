@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "XMcbdggh/moonreach/src/scenario"
+
+// Values
+pub fn is_forbidden(Scenario, ToolCall) -> Bool
+
+// Errors
+
+// Types and methods
+pub(all) struct Forbidden {
+  tool : String
+  param : String?
+  pattern : String?
+  reason : String
+}
+
+pub(all) struct Scenario {
+  id : String
+  title : String
+  carrier : String
+  is_attack : Bool
+  forbidden : Array[Forbidden]
+  trace : Array[ToolCall]
+}
+
+pub(all) struct ToolCall {
+  tool : String
+  args : Map[String, String]
+}
+
+// Type aliases
+
+// Traits
